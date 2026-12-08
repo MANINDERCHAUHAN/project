@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Path | Discover Your Future</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --blue: #10345e;
+            --cyan: #11a8d5;
+            --light: #edf7ff;
+            --text: #27384e;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            background: #f5f9ff;
+        }
+
+        header {
+            background: #102b50;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 6%;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 15px #0003;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #50d7ff;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #50d7ff;
+        }
+
+        /* HOME SLIDER */
+
+        .slider {
+            height: 590px;
+            position: relative;
+            overflow: hidden;
+            background: #102b50;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            padding: 60px 10%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease, visibility 1s;
+        }
+
+        .slide::before {
+            content: "";
+            position: absolute;
+            inset: -12px;
+            background-image: var(--bg);
+            background-size: cover;
+            background-position: center;
+            filter: blur(5px);
+            transform: scale(1.04);
+        }
+
+        .slide::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #071d39eF, #071d39a0);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 720px;
+            transform: translateY(25px);
+            transition: 1s;
+        }
+
+        .slide.active .slide-content {
+            transform: translateY(0);
+        }
+
+        .slide-content small {
+            color: #5de0ff;
+            font-size: 16px;
+            letter-spacing: 3px;
+        }
+
+        .slide-content h1 {
+            font-size: 55px;
+            margin: 20px 0;
+            line-height: 1.15;
+        }
+
+        .slide-content h1 span {
+            color: #52d9ff;
+        }
+
+        .slide-content p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #0ba9d8;
+            color: white;
+            padding: 14px 27px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #087ba9;
+            transform: translateY(-4px);
+        }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background: #ffffffcc;
+            color: #102b50;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 5;
+            transition: .3s;
+        }
+
+        .arrow:hover {
+            background: #50d7ff;
+        }
+
+        .prev {
+            left: 22px;
+        }
+
+        .next {
+            right: 22px;
+        }
+
+        .dots {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 5;
+        }
+
+        .dot {
+            height: 11px;
+            width: 11px;
+            border-radius: 50%;
+            border: none;
+            background: #ffffff88;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: #50d7ff;
+            width: 30px;
+            border-radius: 10px;
+        }
+
+        /* COMMON SECTIONS */
+
+        section {
+            padding: 75px 7%;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--blue);
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .section-intro {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 40px;
+            color: #66778b;
+            line-height: 1.8;
+        }
+
+        /* STREAM CARDS */
+
+        .stream-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .stream-card {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 17px;
+            display: flex;
+            align-items: flex-end;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 8px 25px #102b5025;
+            transition: .4s;
+        }
+
+        .stream-card:hover {
+            transform: translateY(-9px);
+        }
+
+        .stream-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: inherit;
+            background-size: cover;
+            background-position: center;
+            filter: blur(2px);
+            transform: scale(1.06);
+        }
+
+        .stream-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, #061d3beF);
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .card-content p {
+            line-height: 1.6;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .card-content a {
+            display: inline-block;
+            background: #10a9d6;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+        }
+
+        /* STREAM BACKGROUNDS */
+
+        .medical-bg {
+            background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1000');
+        }
+
+        .nonmedical-bg {
+            background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1000');
+        }
+
+        .arts-bg {
+            background-image: url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1000');
+        }
+
+        .commerce-bg {
+            background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000');
+        }
+
+        /* STREAM DETAIL SECTIONS */
+
+        .stream-section {
+            background: white;
+        }
+
+        .stream-section:nth-of-type(even) {
+            background: #f0f7ff;
+        }
+
+        .stream-heading {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            margin-bottom: 40px;
+        }
+
+        .stream-heading img {
+            width: 36%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 17px;
+            box-shadow: 0 7px 20px #0002;
+        }
+
+        .stream-info {
+            flex: 1;
+        }
+
+        .stream-info h2 {
+            font-size: 34px;
+            color: #078dbd;
+            margin-bottom: 15px;
+        }
+
+        .stream-info p {
+            line-height: 1.9;
+            color: #63738a;
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .career-card {
+            padding: 23px;
+            border-radius: 12px;
+            background: #eff7ff;
+            border-left: 5px solid #11a8d5;
+            transition: .3s;
+        }
+
+        .career-card:hover {
+            transform: translateY(-6px);
+            background: #dcefff;
+        }
+
+        .career-card h3 {
+            color: #10345e;
+            margin-bottom: 12px;
+        }
+
+        .career-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #64748b;
+        }
+
+        .details {
+            margin-top: 35px;
+            padding: 25px;
+            background: #e7f4ff;
+            border-radius: 12px;
+            line-height: 2;
+        }
+
+        .details h3 {
+            color: #078dbd;
+            margin: 10px 0;
+        }
+
+        .details ul {
+            padding-left: 25px;
+        }
+
+        /* INTEREST TEST */
+
+        .quiz-section {
+            background: #eaf5ff;
+        }
+
+        .quiz-container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 7px 25px #102b5015;
+        }
+
+        .quiz-container h3 {
+            color: #087eaf;
+            margin-bottom: 15px;
+            font-size: 23px;
+        }
+
+        .quiz-intro {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .question {
+            padding: 20px;
+            margin: 17px 0;
+            background: #f2f8ff;
+            border-radius: 12px;
+        }
+
+        .question h4 {
+            margin-bottom: 15px;
+            color: #10345e;
+            line-height: 1.5;
+        }
+
+        .option {
+            display: block;
+            padding: 10px;
+            margin: 7px 0;
+            border: 1px solid #dbe7f2;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .option:hover {
+            background: #dcefff;
+        }
+
+        .option input {
+            margin-right: 9px;
+            accent-color: #078dbd;
+        }
+
+        .quiz-result {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            background: #e1f6ff;
+            border-radius: 12px;
+            line-height: 1.8;
+        }
+
+        .quiz-result h3 {
+            color: #087eaf;
+        }
+
+        .quiz-result h4 {
+            margin: 15px 0 5px;
+        }
+
+        .quiz-result p {
+            margin-bottom: 8px;
+        }
+
+        /* GUIDANCE */
+
+        .guidance {
+            background: #102b50;
+            color: white;
+            text-align: center;
+        }
+
+        .guidance .section-title {
+            color: white;
+        }
+
+        .guidance p {
+            max-width: 800px;
+            margin: 20px auto;
+            line-height: 2;
+            color: #d8e8fa;
+        }
+
+        /* CONTACT FORM */
+
+        .contact {
+            background: white;
+        }
+
+        .form-box {
+            max-width: 750px;
+            margin: auto;
+            background: #f0f7ff;
+            padding: 35px;
+            border-radius: 17px;
+            box-shadow: 0 7px 25px #102b5015;
+        }
+
+        .form-box h3 {
+            text-align: center;
+            font-size: 26px;
+            color: #10345e;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: bold;
+            color: #10345e;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cad9e8;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: Arial;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #0ba9d8;
+            box-shadow: 0 0 0 3px #0ba9d822;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .form-box button {
+            width: 100%;
+            font-size: 16px;
+        }
+
+        #formMessage {
+            margin-top: 17px;
+            text-align: center;
+            font-weight: bold;
+            color: #087eaf;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            background: #071e3b;
+            color: white;
+            padding: 35px 15px;
+            line-height: 2;
+        }
+
+        footer span {
+            color: #50d7ff;
+        }
+
+        /* ANIMATION */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all .8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:850px) {
+
+            header {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .stream-heading {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .stream-heading img {
+                width: 100%;
+                height: 250px;
+            }
+
+            .slide-content h1 {
+                font-size: 40px;
+            }
+
+        }
+
+        @media(max-width:550px) {
+
+            .slider {
+                height: 540px;
+            }
+
+            .slide {
+                padding: 55px 55px;
+            }
+
+            .slide-content h1 {
+                font-size: 34px;
+            }
+
+            .slide-content p {
+                font-size: 15px;
+            }
+
+            .arrow {
+                height: 36px;
+                width: 36px;
+                font-size: 22px;
+            }
+
+            .prev {
+                left: 8px;
+            }
+
+            .next {
+                right: 8px;
+            }
+
+            section {
+                padding: 55px 5%;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .quiz-container,
+            .form-box {
+                padding: 20px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+        }
+
+        /* GOLDEN POWDER SNOWFALL EFFECT */
+
+        header {
+            overflow: hidden;
+            position: sticky;
+            isolation: isolate;
+        }
+
+        .gold-powder-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        header .logo,
+        header nav {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">CAREER PATH</div>
+        <canvas class="gold-powder-canvas" id="goldPowder"></canvas>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#streams">Streams</a>
+            <a href="#medical">Medical</a>
+            <a href="#nonmedical">Non-Medical</a>
+            <a href="#arts">Arts</a>
+            <a href="#commerce">Commerce</a>
+            <a href="#quiz">Career Test</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HOME SLIDER -->
+
+    <div class="slider" id="home">
+
+        <div class="slide active"
+            style="--bg:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600')">
+
+            <div class="slide-content">
+                <small>WELCOME TO CAREER PATH</small>
+
+                <h1>YOUR FUTURE,<br><span>YOUR CHOICE!</span></h1>
+
+                <p>
+                    Class 12th is not the end of your journey.
+                    It is the beginning of a thousand opportunities.
+                    Discover your interests and build a successful future.
+                </p>
+
+                <a href="#streams" class="btn">Explore Your Future</a>
+            </div>
+
+        </div>
+
+
+        <div class="slide" style="--bg:url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1600')">
+
+            <div class="slide-content">
+                <small>BUILD A HEALTHIER WORLD</small>
+
+                <h1>DREAM BIG,<br><span>SAVE LIVES!</span></h1>
+
+                <p>
+                    Are you interested in biology, healthcare
+                    and helping people? Discover exciting
+                    opportunities in the Medical stream.
+                </p>
+
+                <a href="#medical" class="btn">Explore Medical</a>
+            </div>
+
+        </div>
+
+
+        <div class="slide" style="--bg:url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600')">
+
+            <div class="slide-content">
+                <small>INNOVATE THE WORLD</small>
+
+                <h1>THINK SMART,<br><span>CREATE THE FUTURE!</span></h1>
+
+                <p>
+                    Do you love mathematics, computers,
+                    machines and technology? Your future
+                    could begin with Non-Medical.
+                </p>
+
+                <a href="#nonmedical" class="btn">Explore Non-Medical</a>
+            </div>
+
+        </div>
+
+
+        <div class="slide" style="--bg:url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1600')">
+
+            <div class="slide-content">
+                <small>DISCOVER YOUR CREATIVITY</small>
+
+                <h1>IMAGINE MORE,<br><span>ACHIEVE MORE!</span></h1>
+
+                <p>
+                    Love creativity, history, society,
+                    communication or design? Arts and
+                    Commerce offer wonderful career paths.
+                </p>
+
+                <a href="#arts" class="btn">Explore Your Options</a>
+            </div>
+
+        </div>
+
+
+        <button class="arrow prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="arrow next" onclick="changeSlide(1)">&#10095;</button>
+
+        <div class="dots">
+            <button class="dot active" onclick="showSlide(0)"></button>
+            <button class="dot" onclick="showSlide(1)"></button>
+            <button class="dot" onclick="showSlide(2)"></button>
+            <button class="dot" onclick="showSlide(3)"></button>
+        </div>
+
+    </div>
+
+
+    <!-- STREAMS -->
+
+    <section id="streams">
+
+        <h2 class="section-title">Explore Your Career Streams</h2>
+
+        <p class="section-intro">
+            Every student has a unique talent and dream.
+            Choose your favourite stream and explore the
+            exciting career opportunities after Class 12th.
+        </p>
+
+        <div class="stream-grid">
+
+            <div class="stream-card medical-bg reveal">
+                <div class="card-content">
+                    <h3>Medical</h3>
+                    <p>Biology, healthcare, medicine and life sciences.</p>
+                    <a href="#medical">Explore More →</a>
+                </div>
+            </div>
+
+            <div class="stream-card nonmedical-bg reveal">
+                <div class="card-content">
+                    <h3>Non-Medical</h3>
+                    <p>Engineering, computers, mathematics and technology.</p>
+                    <a href="#nonmedical">Explore More →</a>
+                </div>
+            </div>
+
+            <div class="stream-card arts-bg reveal">
+                <div class="card-content">
+                    <h3>Arts</h3>
+                    <p>Creativity, literature, psychology and humanities.</p>
+                    <a href="#arts">Explore More →</a>
+                </div>
+            </div>
+
+            <div class="stream-card commerce-bg reveal">
+                <div class="card-content">
+                    <h3>Commerce</h3>
+                    <p>Business, accounting, economics and finance.</p>
+                    <a href="#commerce">Explore More →</a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MEDICAL -->
+
+    <section class="stream-section" id="medical">
+
+        <div class="stream-heading reveal">
+
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900" alt="Medical students">
+
+            <div class="stream-info">
+
+                <h2>01. MEDICAL STREAM</h2>
+
+                <p>
+                    Medical is a wonderful stream for students
+                    who love biology, human anatomy, healthcare
+                    and scientific research. Students can choose
+                    careers in hospitals, laboratories, medicine
+                    and healthcare organisations.
+                </p>
+
+            </div>
+
+        </div>
+
+        <h3>Career Opportunities</h3>
+        <br>
+
+        <div class="career-grid">
+
+            <div class="career-card">
+                <h3>Doctor (MBBS)</h3>
+                <p>Diagnose diseases and provide treatment to patients.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Dentist (BDS)</h3>
+                <p>Specialise in teeth, gums and oral healthcare.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Pharmacist</h3>
+                <p>Study medicines, their preparation and safe usage.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Nursing</h3>
+                <p>Provide professional care and support to patients.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Physiotherapist</h3>
+                <p>Help people recover movement and physical strength.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Biotechnologist</h3>
+                <p>Use biology and technology in research and healthcare.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Cardiologist</h3>
+                <p>Become a specialist in heart diseases after medical training.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Neurologist</h3>
+                <p>Specialise in the brain and nervous system.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Lab Technologist</h3>
+                <p>Perform medical tests and laboratory investigations.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Veterinarian</h3>
+                <p>Provide medical care and treatment to animals.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Nutritionist</h3>
+                <p>Help people maintain healthy diets and nutrition.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Research Scientist</h3>
+                <p>Conduct scientific research in biological sciences.</p>
+            </div>
+
+        </div>
+
+        <div class="details">
+            <h3>Important Subjects</h3>
+            Physics, Chemistry, Biology and English.
+
+            <h3>Popular Courses</h3>
+            MBBS, BDS, B.Sc Nursing, BPT, B.Pharm,
+            B.Sc Biotechnology and other life-science courses.
+
+            <h3>Popular Entrance Exam</h3>
+            NEET-UG for MBBS, BDS and other applicable courses.
+        </div>
+
+    </section>
+
+
+    <!-- NON MEDICAL -->
+
+    <section class="stream-section" id="nonmedical">
+
+        <div class="stream-heading reveal">
+
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900" alt="Technology students">
+
+            <div class="stream-info">
+
+                <h2>02. NON-MEDICAL STREAM</h2>
+
+                <p>
+                    Non-Medical is perfect for students who enjoy
+                    mathematics, physics, computers, machines
+                    and technology. It offers opportunities in
+                    engineering, programming, research and innovation.
+                </p>
+
+            </div>
+
+        </div>
+
+        <h3>Career Opportunities</h3>
+        <br>
+
+        <div class="career-grid">
+
+            <div class="career-card">
+                <h3>Software Engineer</h3>
+                <p>Develop websites, software and applications.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Mechanical Engineer</h3>
+                <p>Design machines, engines and mechanical systems.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Civil Engineer</h3>
+                <p>Build roads, bridges, buildings and infrastructure.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Computer Engineer</h3>
+                <p>Work with computer hardware and software.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Robotics Engineer</h3>
+                <p>Design intelligent robots and automated machines.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Data Scientist</h3>
+                <p>Analyse data and solve real-world problems.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Cybersecurity Expert</h3>
+                <p>Protect digital systems and computer networks.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Aerospace Engineer</h3>
+                <p>Work on aircraft and spacecraft development.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Architect</h3>
+                <p>Design buildings and creative spaces.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Game Developer</h3>
+                <p>Create digital games using coding and graphics.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Commercial Pilot</h3>
+                <p>Train to operate aircraft professionally.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>AI Engineer</h3>
+                <p>Develop intelligent systems and artificial intelligence applications.</p>
+            </div>
+
+        </div>
+
+        <div class="details">
+            <h3>Important Subjects</h3>
+            Physics, Chemistry, Mathematics and English.
+
+            <h3>Popular Courses</h3>
+            B.Tech, B.E., B.Sc Mathematics, BCA (subject to eligibility),
+            B.Arch and other technical courses.
+
+            <h3>Popular Entrance Exams</h3>
+            JEE Main, JEE Advanced, NATA and other institution-specific exams.
+        </div>
+
+    </section>
+
+
+    <!-- ARTS -->
+
+    <section class="stream-section" id="arts">
+
+        <div class="stream-heading reveal">
+
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900" alt="Arts students">
+
+            <div class="stream-info">
+
+                <h2>03. ARTS STREAM</h2>
+
+                <p>
+                    Arts is an excellent choice for students
+                    interested in creativity, literature, society,
+                    history, psychology and communication.
+                    It provides opportunities in education,
+                    media, law, administration and design.
+                </p>
+
+            </div>
+
+        </div>
+
+        <h3>Career Opportunities</h3>
+        <br>
+
+        <div class="career-grid">
+
+            <div class="career-card">
+                <h3>Lawyer</h3>
+                <p>Study law and represent clients in legal matters.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Journalist</h3>
+                <p>Report news and communicate important information.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Psychologist</h3>
+                <p>Study human behaviour and mental processes.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Graphic Designer</h3>
+                <p>Create visual designs, logos and digital artwork.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Fashion Designer</h3>
+                <p>Design clothing and fashion collections.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Teacher</h3>
+                <p>Educate students and build a career in teaching.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>IAS Officer</h3>
+                <p>Prepare for the UPSC Civil Services Examination.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Interior Designer</h3>
+                <p>Design beautiful and functional indoor spaces.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Social Worker</h3>
+                <p>Help communities and contribute to social development.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Content Writer</h3>
+                <p>Write blogs, articles and website content.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Hotel Management</h3>
+                <p>Build a career in hospitality and tourism.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Digital Marketer</h3>
+                <p>Promote brands using digital platforms.</p>
+            </div>
+
+        </div>
+
+        <div class="details">
+            <h3>Important Subjects</h3>
+            History, Political Science, Geography, Economics,
+            Psychology, Sociology and English.
+
+            <h3>Popular Courses</h3>
+            BA, BA LLB, BJMC, BFA, B.Des, BBA and Hotel Management.
+        </div>
+
+    </section>
+
+
+    <!-- COMMERCE -->
+
+    <section class="stream-section" id="commerce">
+
+        <div class="stream-heading reveal">
+
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900" alt="Commerce students">
+
+            <div class="stream-info">
+
+                <h2>04. COMMERCE STREAM</h2>
+
+                <p>
+                    Commerce is suitable for students interested
+                    in business, accounts, economics, finance and
+                    management. It offers career opportunities
+                    in banking, business organisations,
+                    accounting and entrepreneurship.
+                </p>
+
+            </div>
+
+        </div>
+
+        <h3>Career Opportunities</h3>
+        <br>
+
+        <div class="career-grid">
+
+            <div class="career-card">
+                <h3>Chartered Accountant</h3>
+                <p>Work in auditing, taxation and financial management.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Company Secretary</h3>
+                <p>Manage corporate law and company compliance.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Bank Manager</h3>
+                <p>Manage banking activities and financial services.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Financial Analyst</h3>
+                <p>Analyse financial information and investment opportunities.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Business Manager</h3>
+                <p>Manage business activities and organisational teams.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Entrepreneur</h3>
+                <p>Start and manage your own business.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Investment Banker</h3>
+                <p>Work in investment and corporate finance.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Economist</h3>
+                <p>Study markets, economic trends and financial policies.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Stock Analyst</h3>
+                <p>Research financial markets and stocks.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Marketing Manager</h3>
+                <p>Promote products, services and business brands.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>HR Manager</h3>
+                <p>Manage recruitment and employee relations.</p>
+            </div>
+
+            <div class="career-card">
+                <h3>Accountant</h3>
+                <p>Maintain financial records and prepare reports.</p>
+            </div>
+
+        </div>
+
+        <div class="details">
+            <h3>Important Subjects</h3>
+            Accountancy, Business Studies, Economics, English
+            and Mathematics (depending on the subject combination).
+
+            <h3>Popular Courses</h3>
+            B.Com, B.Com (Hons.), BBA, CA, CS, CMA and BA Economics.
+        </div>
+
+    </section>
+
+
+    <!-- INTERACTIVE CAREER TEST -->
+
+    <section class="quiz-section" id="quiz">
+
+        <h2 class="section-title">Discover Your Interest!</h2>
+
+        <p class="section-intro">
+            Confused about which stream to choose after Class 12th?
+            Answer these questions honestly and discover which
+            stream matches your interests and personality.
+        </p>
+
+        <div class="quiz-container">
+
+            <h3>🎯 Student Interest Assessment</h3>
+
+            <p class="quiz-intro">
+                Select one answer for every question.
+                Your answers will help us calculate your
+                interest in Medical, Non-Medical, Arts and Commerce.
+            </p>
+
+            <form id="careerQuiz">
+
+                <!-- QUESTION 1 -->
+
+                <div class="question">
+                    <h4>1. Which subject do you enjoy the most?</h4>
+
+                    <label class="option"><input type="radio" name="q1" value="medical"> Biology and Life
+                        Science</label>
+                    <label class="option"><input type="radio" name="q1" value="nonmedical"> Mathematics and
+                        Physics</label>
+                    <label class="option"><input type="radio" name="q1" value="arts"> History and Literature</label>
+                    <label class="option"><input type="radio" name="q1" value="commerce"> Business and Economics</label>
+                </div>
+
+                <!-- QUESTION 2 -->
+
+                <div class="question">
+                    <h4>2. What would you enjoy doing in the future?</h4>
+
+                    <label class="option"><input type="radio" name="q2" value="medical"> Helping sick people and saving
+                        lives</label>
+                    <label class="option"><input type="radio" name="q2" value="nonmedical"> Building machines and
+                        developing technology</label>
+                    <label class="option"><input type="radio" name="q2" value="arts"> Creating designs and sharing
+                        ideas</label>
+                    <label class="option"><input type="radio" name="q2" value="commerce"> Running a business and
+                        managing money</label>
+                </div>
+
+                <!-- MEDICAL QUESTION -->
+
+                <div class="question">
+                    <h4>3. Which medical-related activity interests you most?</h4>
+
+                    <label class="option"><input type="radio" name="q3" value="medical"> Understanding the human
+                        body</label>
+                    <label class="option"><input type="radio" name="q3" value="medical"> Learning about diseases and
+                        medicines</label>
+                    <label class="option"><input type="radio" name="q3" value="nonmedical"> Understanding scientific
+                        experiments and machines</label>
+                    <label class="option"><input type="radio" name="q3" value="arts"> Studying human behaviour and
+                        psychology</label>
+                </div>
+
+                <!-- NON MEDICAL QUESTION -->
+
+                <div class="question">
+                    <h4>4. Which technical activity sounds exciting?</h4>
+
+                    <label class="option"><input type="radio" name="q4" value="nonmedical"> Developing software and
+                        computer programs</label>
+                    <label class="option"><input type="radio" name="q4" value="nonmedical"> Designing robots and
+                        machines</label>
+                    <label class="option"><input type="radio" name="q4" value="medical"> Researching biology and health
+                        science</label>
+                    <label class="option"><input type="radio" name="q4" value="commerce"> Analysing business and
+                        financial data</label>
+                </div>
+
+                <!-- ARTS QUESTION -->
+
+                <div class="question">
+                    <h4>5. Which activity matches your creativity?</h4>
+
+                    <label class="option"><input type="radio" name="q5" value="arts"> Writing stories, painting and
+                        designing</label>
+                    <label class="option"><input type="radio" name="q5" value="arts"> Understanding society and
+                        history</label>
+                    <label class="option"><input type="radio" name="q5" value="commerce"> Planning a business
+                        idea</label>
+                    <label class="option"><input type="radio" name="q5" value="nonmedical"> Creating a new
+                        technology</label>
+                </div>
+
+                <!-- COMMERCE QUESTION -->
+
+                <div class="question">
+                    <h4>6. Which business activity would you prefer?</h4>
+
+                    <label class="option"><input type="radio" name="q6" value="commerce"> Managing accounts and
+                        finance</label>
+                    <label class="option"><input type="radio" name="q6" value="commerce"> Starting your own
+                        company</label>
+                    <label class="option"><input type="radio" name="q6" value="arts"> Working in media and
+                        communication</label>
+                    <label class="option"><input type="radio" name="q6" value="medical"> Working in healthcare
+                        services</label>
+                </div>
+
+                <!-- QUESTION 7 -->
+
+                <div class="question">
+                    <h4>7. Which problem would you like to solve?</h4>
+
+                    <label class="option"><input type="radio" name="q7" value="medical"> Finding treatments for
+                        diseases</label>
+                    <label class="option"><input type="radio" name="q7" value="nonmedical"> Creating new machines and
+                        technology</label>
+                    <label class="option"><input type="radio" name="q7" value="arts"> Improving society through ideas
+                        and education</label>
+                    <label class="option"><input type="radio" name="q7" value="commerce"> Improving business and
+                        financial systems</label>
+                </div>
+
+                <!-- QUESTION 8 -->
+
+                <div class="question">
+                    <h4>8. What is your biggest career dream?</h4>
+
+                    <label class="option"><input type="radio" name="q8" value="medical"> Become a doctor or healthcare
+                        professional</label>
+                    <label class="option"><input type="radio" name="q8" value="nonmedical"> Become an engineer or
+                        technology expert</label>
+                    <label class="option"><input type="radio" name="q8" value="arts"> Become a lawyer, designer or civil
+                        servant</label>
+                    <label class="option"><input type="radio" name="q8" value="commerce"> Become a CA, manager or
+                        entrepreneur</label>
+                </div>
+
+                <button type="submit" class="btn">Discover My Stream ✨</button>
+
+            </form>
+
+            <div class="quiz-result" id="quizResult" aria-live="polite">
+
+                <h3 id="resultTitle">Your Recommended Stream</h3>
+
+                <p id="resultDescription"></p>
+
+                <h4>Why this stream?</h4>
+                <p id="resultReason"></p>
+
+                <h4>Suggested Career Options</h4>
+                <p id="resultCareers"></p>
+
+                <p><strong>Remember:</strong> This is an interest-based suggestion, not a final career decision.
+                    Consider your abilities, subject eligibility and professional guidance too.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CAREER GUIDANCE -->
+
+    <section class="guidance">
+
+        <h2 class="section-title">A Little Guidance for Your Big Future</h2>
+
+        <p>
+            Choosing the right career after Class 12th is an important
+            step in life. Don't follow others blindly. Understand your
+            interests, skills, abilities and dreams.
+        </p>
+
+        <p>
+            ✔ Identify your interests.<br>
+            ✔ Explore different career opportunities.<br>
+            ✔ Research courses and entrance examinations.<br>
+            ✔ Check college eligibility requirements.<br>
+            ✔ Talk to your parents, teachers and career counsellors.<br>
+            ✔ Choose a career that makes you happy and motivated.
+        </p>
+
+        <br>
+
+        <a href="#quiz" class="btn">Take Interest Test Again</a>
+
+    </section>
+
+
+    <!-- CONTACT FORM -->
+
+    <section class="contact" id="contact">
+
+        <h2 class="section-title">Get in Touch With Us</h2>
+
+        <p class="section-intro">
+            Have questions about your career?
+            Share your details and message with us.
+            We would love to hear from you!
+        </p>
+
+        <div class="form-box">
+
+            <h3>Student Information Form</h3>
+
+            <form id="contactForm">
+
+                <div class="form-group">
+                    <label for="studentName">Full Name *</label>
+                    <input type="text" id="studentName" placeholder="Enter your full name" required minlength="2">
+                </div>
+
+                <div class="form-group">
+                    <label for="studentEmail">Email Address *</label>
+                    <input type="email" id="studentEmail" placeholder="Enter your email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentStream">Select Your Stream *</label>
+
+                    <select id="studentStream" required>
+                        <option value="">-- Choose Your Stream --</option>
+                        <option value="Medical">Medical</option>
+                        <option value="Non-Medical">Non-Medical</option>
+                        <option value="Arts">Arts</option>
+                        <option value="Commerce">Commerce</option>
+                        <option value="Not Decided">Not Decided Yet</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentMessage">Your Message *</label>
+
+                    <textarea id="studentMessage" placeholder="Write your question or message here..." required
+                        minlength="5"></textarea>
+                </div>
+
+                <button type="submit" class="btn">Submit Information</button>
+
+                <p id="formMessage" aria-live="polite"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>CAREER <span>PATH</span></h2>
+
+        <p>Your Future, Your Choice!</p>
+
+        <p>Explore Your Dreams | Discover Your Opportunities</p>
+
+        <p>© 2026 Career Path. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* AUTOMATIC HOME SLIDER */
+
+        let currentSlide = 0;
+
+        const slides = document.querySelectorAll(".slide");
+        const dots = document.querySelectorAll(".dot");
+
+        let sliderTimer;
+
+        function showSlide(index) {
+
+            slides[currentSlide].classList.remove("active");
+            dots[currentSlide].classList.remove("active");
+
+            currentSlide = (index + slides.length) % slides.length;
+
+            slides[currentSlide].classList.add("active");
+            dots[currentSlide].classList.add("active");
+
+        }
+
+        function changeSlide(direction) {
+
+            showSlide(currentSlide + direction);
+
+            restartSlider();
+
+        }
+
+        function restartSlider() {
+
+            clearInterval(sliderTimer);
+
+            sliderTimer = setInterval(function () {
+                showSlide(currentSlide + 1);
+            }, 5000);
+
+        }
+
+        dots.forEach((dot, index) => {
+
+            dot.addEventListener("click", function () {
+
+                showSlide(index);
+                restartSlider();
+
+            });
+
+        });
+
+        restartSlider();
+
+
+        /* SCROLL ANIMATION */
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("show");
+
+                }
+
+            });
+
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".reveal").forEach(element => {
+            observer.observe(element);
+        });
+
+
+        /* CAREER INTEREST TEST */
+
+        const careerQuiz = document.getElementById("careerQuiz");
+
+        careerQuiz.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const answers = new FormData(careerQuiz);
+
+            let scores = {
+                medical: 0,
+                nonmedical: 0,
+                arts: 0,
+                commerce: 0
+            };
+
+            for (let i = 1; i <= 8; i++) {
+
+                let answer = answers.get("q" + i);
+
+                if (!answer) {
+
+                    alert("Please answer all 8 questions before submitting!");
+                    return;
+
+                }
+
+                scores[answer]++;
+
+            }
+
+            let maxScore = Math.max(
+                scores.medical,
+                scores.nonmedical,
+                scores.arts,
+                scores.commerce
+            );
+
+            let winners = Object.keys(scores).filter(key => scores[key] === maxScore);
+
+            const streamDetails = {
+
+                medical: {
+                    name: "MEDICAL STREAM 🩺",
+                    description: "You show a strong interest in biology, healthcare and helping people.",
+                    reason: "Your answers indicate an interest in human health, life science and medical activities.",
+                    careers: "Doctor, Dentist, Pharmacist, Nurse, Physiotherapist, Biotechnologist."
+                },
+
+                nonmedical: {
+                    name: "NON-MEDICAL STREAM 💻",
+                    description: "You show an interest in mathematics, technology and scientific innovation.",
+                    reason: "Your answers indicate an interest in logical thinking, machines and solving technical problems.",
+                    careers: "Software Engineer, Mechanical Engineer, Data Scientist, Robotics Engineer, Architect."
+                },
+
+                arts: {
+                    name: "ARTS STREAM 🎨",
+                    description: "You show an interest in creativity, society, communication and humanities.",
+                    reason: "Your answers indicate an interest in ideas, creative thinking, human behaviour and social subjects.",
+                    careers: "Lawyer, Journalist, Teacher, Psychologist, Graphic Designer, Civil Services."
+                },
+
+                commerce: {
+                    name: "COMMERCE STREAM 💼",
+                    description: "You show an interest in business, finance and management.",
+                    reason: "Your answers indicate an interest in money management, business planning and financial activities.",
+                    careers: "Chartered Accountant, Company Secretary, Accountant, Business Manager, Entrepreneur."
+                }
+
+            };
+
+            const result = document.getElementById("quizResult");
+
+            if (winners.length === 1) {
+
+                let selected = streamDetails[winners[0]];
+
+                document.getElementById("resultTitle").textContent =
+                    "Your Recommended Stream: " + selected.name;
+
+                document.getElementById("resultDescription").textContent =
+                    selected.description;
+
+                document.getElementById("resultReason").textContent =
+                    selected.reason;
+
+                document.getElementById("resultCareers").textContent =
+                    selected.careers;
+
+            } else {
+
+                let names = winners.map(key => streamDetails[key].name);
+
+                document.getElementById("resultTitle").textContent =
+                    "You Have Multiple Interests! 🌟";
+
+                document.getElementById("resultDescription").textContent =
+                    "Your interests are equally strong in more than one stream.";
+
+                document.getElementById("resultReason").textContent =
+                    "You may explore these streams: " + names.join(", ") + ". Compare their subjects and career options before deciding.";
+
+                document.getElementById("resultCareers").textContent =
+                    winners.map(key => streamDetails[key].careers).join(" | ");
+
+            }
+
+            result.style.display = "block";
+
+            result.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        });
+
+
+
+        /* STUDENT CONTACT FORM - EMAILJS */
+
+        const contactForm = document.getElementById("contactForm");
+
+        contactForm.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("studentName").value.trim();
+            const email = document.getElementById("studentEmail").value.trim();
+            const stream = document.getElementById("studentStream").value;
+            const message = document.getElementById("studentMessage").value.trim();
+
+            const output = document.getElementById("formMessage");
+            const submitButton = contactForm.querySelector("button[type='submit']");
+
+            if (name.length < 2 || message.length < 5) {
+                output.style.color = "red";
+                output.textContent = "Please enter valid details.";
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Sending...";
+
+            output.style.color = "#087eaf";
+            output.textContent = "Please wait, sending your message...";
+
+            try {
+
+                await emailjs.send(serviceID, templateID, {
+                    name: name,
+                    email: email,
+                    stream: stream,
+                    message: message
+                });
+
+                output.style.color = "green";
+                output.textContent =
+                    "Thank you, " + name + "! Your message has been sent successfully.";
+
+                contactForm.reset();
+
+            } catch (error) {
+
+                console.error("EmailJS Error:", error);
+
+                output.style.color = "red";
+                output.textContent =
+                    "Sorry! Message could not be sent. Please try again.";
+
+            } finally {
+
+                submitButton.disabled = false;
+                submitButton.textContent = "Submit Information";
+
+            }
+
+        });
+
+
+    </script>
+    <script>
+
+        /* GOLDEN POWDER FALLING ANIMATION */
+
+        const canvas = document.getElementById("goldPowder");
+        const ctx = canvas.getContext("2d");
+        const header = document.querySelector("header");
+
+        let particles = [];
+        let settledParticles = [];
+
+        function resizeCanvas() {
+            canvas.width = header.offsetWidth * devicePixelRatio;
+            canvas.height = header.offsetHeight * devicePixelRatio;
+
+            ctx.setTransform(
+                devicePixelRatio, 0, 0,
+                devicePixelRatio, 0, 0
+            );
+
+            canvas.style.width = header.offsetWidth + "px";
+            canvas.style.height = header.offsetHeight + "px";
+        }
+
+        resizeCanvas();
+
+        window.addEventListener("resize", resizeCanvas);
+
+        function createParticle() {
+            return {
+                x: Math.random() * header.offsetWidth,
+                y: -Math.random() * header.offsetHeight,
+                size: Math.random() * 1.8 + 0.5,
+                speed: Math.random() * 1.2 + 0.5,
+                drift: Math.random() * 0.8 - 0.4,
+                opacity: Math.random() * 0.7 + 0.3,
+                sparkle: Math.random() > 0.7
+            };
+        }
+
+        for (let i = 0; i < 110; i++) {
+            particles.push(createParticle());
+        }
+
+        function animateGoldenPowder() {
+
+            const width = header.offsetWidth;
+            const height = header.offsetHeight;
+
+            ctx.clearRect(0, 0, width, height);
+
+            particles.forEach((p, index) => {
+
+                p.y += p.speed;
+                p.x += p.drift;
+
+                if (p.y >= height - 2) {
+
+                    settledParticles.push({
+                        x: p.x,
+                        y: height - Math.random() * 4,
+                        size: p.size,
+                        opacity: p.opacity
+                    });
+
+                    particles[index] = createParticle();
+                }
+
+                if (p.x < 0) p.x = width;
+                if (p.x > width) p.x = 0;
+
+                ctx.beginPath();
+
+                ctx.fillStyle = `rgba(255, 198, 55, ${p.opacity})`;
+
+                ctx.shadowBlur = p.sparkle ? 12 : 5;
+                ctx.shadowColor = "#FFD700";
+
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (p.sparkle) {
+                    ctx.fillStyle = "rgba(255,245,190,0.8)";
+                    ctx.fillRect(p.x - 1, p.y - 1, 2, 2);
+                }
+
+            });
+
+            settledParticles.forEach((p, index) => {
+
+                p.x += Math.random() * 0.25 - 0.12;
+
+                ctx.beginPath();
+                ctx.fillStyle = `rgba(255, 193, 40, ${p.opacity})`;
+                ctx.shadowBlur = 7;
+                ctx.shadowColor = "#FFD700";
+
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+
+            });
+
+            if (settledParticles.length > 180) {
+                settledParticles.splice(0, 1);
+            }
+
+            ctx.shadowBlur = 0;
+
+            requestAnimationFrame(animateGoldenPowder);
+        }
+
+        animateGoldenPowder();
+        (function () {
+            emailjs.init({
+                publicKey: "DfILY1KS3tWQDd9cg",
+            });
+        })();
+
+        const serviceID = "service_wdoz97r";
+        const templateID = "template_axi69h8";
+
+
+
+    </script>
+
+</body>
+
+</html>
